@@ -88,7 +88,7 @@ export async function DELETE(request : Request, {params} : Params){
         );
     }
     return NextResponse.json(
-        {erro : true, mensagem : "estoque deletado com sucesso"},
+        {mensagem : "estoque deletado com sucesso"},
         {status : 200}
     );
 } 

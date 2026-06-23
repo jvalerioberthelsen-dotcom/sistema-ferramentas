@@ -6,7 +6,7 @@ export async function listarEstoque() {
         "SELECT * FROM estoques"
     );
 
-    return resultado[0];
+    return resultado;
 
 }
 export async function buscarEstoquePorId(id : number) {
@@ -34,9 +34,8 @@ export async function cadastrarEstoque(estoque : Estoque) {
 }
 export async function editarEstoque(id : number, estoque : Estoque) {
     const [resultado]: any = await conexao.query(
-        "UPDATE estoques SET ferramenta_id = ?, quantidade = ?, quantidade_minima = ?, localizacao = ? WHERE id = ?",
+        "UPDATE estoques SET quantidade = ?, quantidade_minima = ?, localizacao = ? WHERE ferramenta_id = ?",
         [
-            estoque.ferramentaId,
             estoque.quantidade,
             estoque.quantidade_minima,
             estoque.localizacao,
@@ -49,7 +48,7 @@ export async function editarEstoque(id : number, estoque : Estoque) {
 }
 export async function deletarEstoque(id : number) {
     const [resultado]: any = await conexao.query(
-        "DELETE FROM estoques WHERE id = ferramenta_id",
+        "DELETE FROM estoques WHERE ferramenta_id = ?",
         [id]
     );
 
